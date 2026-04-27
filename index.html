@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Твоё колесо баланса · Клан БЧДТ</title>
+<meta property="og:title" content="Твоё колесо баланса · Клан БЧДТ">
+<meta property="og:description" content="Восемь вопросов о восьми сферах твоей жизни. Честно. В своём темпе. Без давления.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;1,400&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   КЛАН БЧДТ — КОЛЕСО БАЛАНСА
+   Aesthetic: Warm parchment luxury · botanical · editorial feminine
+   =================================================================== */
+
+:root {
+  /* Palette */
+  --cream:        #F4EDE0;
+  --cream-soft:   #EDE3D2;
+  --parch:        #E6D8C4;
+  --espresso:     #1E1812;
+  --ink:          #2E2218;
+  --fg:           #382A1E;
+  --gold:         #C09B6E;
+  --gold-lt:      #D4B68C;
+  --gold-dk:      #A07848;
+  --rose:         #B08878;
+  --rose-lt:      #D4B4A8;
+  --sage:         #8A9E8C;
+  --muted:        #9A8878;
+  --muted-lt:     #C4B8AC;
+  --line:         rgba(56, 42, 30, 0.12);
+  --line-st:      rgba(56, 42, 30, 0.22);
+
+  /* Typography */
+  --display:  'Cormorant Garamond', 'Georgia', serif;
+  --body:     'EB Garamond', 'Georgia', serif;
+  --label:    'Josefin Sans', 'Helvetica Neue', sans-serif;
+
+  /* Spacing */
+  --page: clamp(24px, 6vw, 80px);
+  --r:    min(860px, 100%);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 200;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.8 0 0 0 0 0.65 0 0 0 0 0.5 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+}
+
+::selection { background: var(--gold); color: var(--espresso); }
+
+/* ──── Typography Utilities ───────────────────────────────────────── */
+.display {
+  font-family: var(--display);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.0;
+}
+.display-italic {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.label-sm {
+  font-family: var(--label);
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.label-xs {
+  font-family: var(--label);
+  font-weight: 100;
+  font-size: 9.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* ──── Ornament ────────────────────────────────────────────────────── */
+.orn {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: 16px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 0.7;
+  opacity: 0.6;
+  margin: 0 auto;
+}
+.orn-left { margin: 0; }
+
+/* ──── App container ───────────────────────────────────────────────── */
+#app {
+  min-height: 100vh;
+}
+
+/* ──── Persistent header ───────────────────────────────────────────── */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 var(--page);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(244, 237, 224, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header__logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.site-header__logo svg { width: 36px; height: 36px; }
+.site-header__logotype {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.site-header__progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.progress-dots {
+  display: flex; gap: 5px;
+}
+.progress-dots span {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--line-st);
+  transition: all 0.5s ease;
+}
+.progress-dots span.done { background: var(--gold); }
+.progress-dots span.active { background: var(--rose); transform: scale(1.2); }
+
+/* ──── Screens ─────────────────────────────────────────────────────── */
+.screen {
+  min-height: 100vh;
+  padding-top: 64px;
+  animation: screenIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.screen-out {
+  animation: screenOut 0.4s ease-in both !important;
+}
+@keyframes screenOut {
+  to { opacity: 0; transform: translateY(-16px); }
+}
+
+/* ──── INTRO SCREEN ────────────────────────────────────────────────── */
+.intro-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px var(--page) 80px;
+  text-align: center;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+.intro-screen::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 50%; transform: translateX(-50%);
+  width: 120vw;
+  height: 80vh;
+  background: radial-gradient(ellipse at 50% 30%, rgba(192, 155, 110, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.intro__badge {
+  color: var(--gold);
+  margin-bottom: 44px;
+  animation: reveal 0.8s 0.1s both;
+}
+.intro__badge svg { width: 96px; height: 96px; }
+
+.intro__headline {
+  font-size: clamp(56px, 10vw, 120px);
+  color: var(--ink);
+  margin-bottom: 8px;
+  animation: reveal 0.9s 0.2s both;
+}
+.intro__headline em {
+  color: var(--gold);
+}
+.intro__sub-headline {
+  font-size: clamp(28px, 4vw, 44px);
+  color: var(--muted);
+  margin-bottom: 32px;
+  animation: reveal 0.9s 0.3s both;
+}
+
+.intro__orn { animation: reveal 0.7s 0.4s both; }
+
+.intro__desc {
+  margin-top: 32px;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.65;
+  color: var(--fg);
+  max-width: 600px;
+  font-style: italic;
+  animation: reveal 0.9s 0.5s both;
+}
+.intro__notes {
+  margin-top: 32px;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: reveal 0.9s 0.6s both;
+}
+.intro__note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.intro__note-num {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.intro__note-label {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+.intro__cta {
+  margin-top: 56px;
+  animation: reveal 0.9s 0.75s both;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ──── Buttons ─────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 12px; border: none; cursor: pointer;
+  font-family: var(--label); font-weight: 300;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative; overflow: hidden; text-decoration: none;
+}
+.btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.06;
+  z-index: 0;
+}
+.btn:hover::after { transform: scaleX(1); }
+.btn > * { position: relative; z-index: 1; }
+
+.btn-primary {
+  font-size: 13px;
+  padding: 20px 40px;
+  background: var(--gold);
+  color: var(--espresso);
+}
+.btn-primary:hover { background: var(--gold-dk); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(192, 155, 110, 0.3); }
+
+.btn-outline {
+  font-size: 12px;
+  padding: 16px 32px;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+.btn-outline:hover { background: var(--gold); color: var(--espresso); transform: translateY(-1px); }
+
+.btn-ghost {
+  font-size: 11px;
+  padding: 14px 24px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line-st);
+}
+.btn-ghost:hover { color: var(--fg); border-color: var(--muted); }
+
+.btn-icon {
+  width: 48px; height: 48px; padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line-st);
+  border-radius: 50%;
+  font-size: 18px;
+}
+.btn-icon:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ──── HUB SCREEN ──────────────────────────────────────────────────── */
+.hub-screen {
+  padding: 80px var(--page) 100px;
+}
+.hub-header {
+  text-align: center;
+  max-width: var(--r);
+  margin: 0 auto 64px;
+}
+.hub-header__eyebrow {
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.hub-header__title {
+  font-size: clamp(40px, 7vw, 72px);
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.hub-header__title em { color: var(--gold); }
+.hub-header__sub {
+  font-style: italic;
+  font-size: 20px;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Progress ring */
+.hub-ring-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+.hub-ring {
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.hub-ring svg { transform: rotate(-90deg); }
+.hub-ring__center {
+  position: absolute;
+  text-align: center;
+  pointer-events: none;
+}
+.hub-ring__num {
+  font-family: var(--display);
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+.hub-ring__label {
+  font-family: var(--label);
+  font-weight: 100;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Sphere grid */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: var(--r);
+  margin: 0 auto 48px;
+}
+@media (max-width: 860px) { .hub-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .hub-grid { grid-template-columns: 1fr; } }
+
+.sphere-card {
+  padding: 28px 24px;
+  background: white;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sphere-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sphere-card:hover::before { transform: scaleX(1); }
+.sphere-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(56, 42, 30, 0.1); }
+
+.sphere-card.done {
+  background: var(--espresso);
+  border-color: transparent;
+}
+.sphere-card.done::before { transform: scaleX(1); }
+.sphere-card.active {
+  border-color: var(--gold);
+  background: rgba(192, 155, 110, 0.04);
+}
+.sphere-card.locked {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+.sphere-card__num {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--parch);
+  line-height: 1;
+  margin-bottom: 12px;
+  transition: color 0.4s;
+}
+.sphere-card:hover .sphere-card__num { color: var(--gold-lt); }
+.sphere-card.done .sphere-card__num { color: rgba(244,237,224,0.2); }
+
+.sphere-card__name {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--fg);
+  margin-bottom: 8px;
+  transition: color 0.4s;
+}
+.sphere-card:hover .sphere-card__name { color: var(--gold-dk); }
+.sphere-card.done .sphere-card__name { color: var(--cream); }
+
+.sphere-card__desc {
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted-lt);
+  line-height: 1.4;
+  transition: color 0.4s;
+}
+.sphere-card.done .sphere-card__desc { color: rgba(244,237,224,0.5); }
+
+.sphere-card__score {
+  position: absolute; top: 18px; right: 18px;
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.sphere-card__check {
+  position: absolute; top: 20px; right: 20px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+}
+.sphere-card__check::after {
+  content: '';
+  width: 8px; height: 5px;
+  border-left: 1.5px solid var(--espresso);
+  border-bottom: 1.5px solid var(--espresso);
+  transform: rotate(-45deg) translate(1px,-1px);
+}
+
+.sphere-card__status {
+  margin-top: 20px;
+  font-family: var(--label);
+  font-weight: 100;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.sphere-card.done .sphere-card__status { color: var(--gold); }
+.sphere-card:not(.done):not(.locked) .sphere-card__status { color: var(--muted); }
+
+.hub-day-note {
+  max-width: var(--r);
+  margin: 0 auto;
+  padding: 24px 32px;
+  background: rgba(192, 155, 110, 0.06);
+  border: 1px dashed rgba(192, 155, 110, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hub-day-note__icon { font-size: 24px; flex-shrink: 0; }
+.hub-day-note__text { font-style: italic; font-size: 17px; color: var(--muted); flex: 1; }
+.hub-day-note__text strong { color: var(--gold); font-style: normal; font-weight: 400; }
+
+/* ──── QUESTION SCREEN ─────────────────────────────────────────────── */
+.q-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 80px var(--page) 80px;
+}
+.q-header {
+  max-width: var(--r);
+  margin: 0 auto 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.q-sphere-tag {
+  display: flex; align-items: center; gap: 12px;
+}
+.q-sphere-roman {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.q-sphere-name {
+  font-family: var(--label);
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.q-progress-dots {
+  display: flex; gap: 6px;
+}
+.q-progress-dots span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--line-st);
+  transition: all 0.4s ease;
+}
+.q-progress-dots span.active {
+  background: var(--gold);
+  transform: scale(1.3);
+}
+.q-progress-dots span.done {
+  background: var(--gold-dk);
+}
+
+.q-card {
+  max-width: var(--r);
+  margin: 0 auto;
+  width: 100%;
+}
+.q-text {
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 300;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.q-hint {
+  font-style: italic;
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: var(--muted);
+  margin-bottom: 48px;
+  line-height: 1.45;
+}
+
+.q-options { display: flex; flex-direction: column; }
+.q-opt {
+  appearance: none; background: transparent; border: none;
+  border-top: 1px solid var(--line);
+  padding: 20px 0 20px 0;
+  display: flex; align-items: flex-start; gap: 20px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.35s ease;
+  position: relative;
+}
+.q-opt:last-child { border-bottom: 1px solid var(--line); }
+.q-opt::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.q-opt:hover { padding-left: 16px; background: rgba(192, 155, 110, 0.03); }
+.q-opt:hover::before { transform: scaleY(1); }
+.q-opt.selected { padding-left: 16px; }
+.q-opt.selected::before { transform: scaleY(1); background: var(--rose); }
+.q-opt.selected .q-opt__text { color: var(--rose); }
+.q-opt.selected .q-opt__marker { background: var(--rose); border-color: var(--rose); }
+.q-opt.selected .q-opt__marker::after { transform: scale(1); }
+
+.q-opt__marker {
+  flex-shrink: 0;
+  width: 20px; height: 20px; margin-top: 2px;
+  border-radius: 50%;
+  border: 1px solid var(--line-st);
+  position: relative;
+  transition: all 0.3s ease;
+}
+.q-opt__marker::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: white;
+  transform: scale(0);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.q-opt:hover .q-opt__marker { border-color: var(--gold); }
+
+.q-opt__text {
+  font-family: var(--body);
+  font-size: clamp(17px, 1.8vw, 21px);
+  color: var(--fg);
+  line-height: 1.45;
+  transition: color 0.3s;
+}
+.q-opt:hover .q-opt__text { color: var(--ink); }
+
+.q-nav {
+  max-width: var(--r);
+  margin: 48px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.q-back-btn {
+  appearance: none; background: none; border: none;
+  font-family: var(--label); font-weight: 100;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted-lt); cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  transition: color 0.3s;
+  padding: 8px 0;
+}
+.q-back-btn:hover { color: var(--muted); }
+.q-back-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.q-back-btn::before { content: '←'; font-size: 14px; }
+
+.q-counter {
+  font-family: var(--label); font-weight: 100;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted-lt);
+}
+
+/* ──── SPHERE DONE SCREEN ──────────────────────────────────────────── */
+.sphere-done-screen {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh;
+  padding: 80px var(--page);
+  text-align: center;
+}
+.sphere-done-inner {
+  max-width: 560px;
+}
+.sphere-done__eyebrow {
+  color: var(--gold); margin-bottom: 24px;
+}
+.sphere-done__score {
+  font-family: var(--display);
+  font-size: clamp(88px, 18vw, 160px);
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0;
+  display: block;
+}
+.sphere-done__score-label {
+  font-style: italic;
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+.sphere-done__name {
+  font-size: clamp(32px, 6vw, 56px);
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.sphere-done__line {
+  width: 48px; height: 1px;
+  background: var(--gold);
+  margin: 0 auto 24px;
+}
+.sphere-done__comment {
+  font-style: italic;
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: 48px;
+}
+.sphere-done__actions {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+}
+
+/* ──── DAY PAUSE SCREEN ────────────────────────────────────────────── */
+.day-pause-screen {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 80px var(--page);
+  text-align: center;
+}
+.day-pause-inner { max-width: 560px; }
+.day-pause__icon { font-size: 48px; margin-bottom: 32px; display: block; }
+.day-pause__title {
+  font-size: clamp(36px, 6vw, 60px);
+  color: var(--ink);
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+.day-pause__title em { color: var(--gold); }
+.day-pause__subtitle {
+  font-style: italic; font-size: 18px; color: var(--muted);
+  margin-bottom: 40px; line-height: 1.5;
+}
+.day-pause__date {
+  font-family: var(--label); font-weight: 100;
+  font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold-lt); margin-bottom: 40px;
+}
+.day-pause__actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* ──── RESULT SCREEN ───────────────────────────────────────────────── */
+.result-screen {
+  padding: 80px var(--page) 120px;
+}
+.result-hero {
+  text-align: center;
+  max-width: var(--r);
+  margin: 0 auto 80px;
+}
+.result-hero__eyebrow { color: var(--gold); margin-bottom: 24px; }
+.result-hero__title {
+  font-size: clamp(44px, 8vw, 96px);
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.0;
+}
+.result-hero__title em { color: var(--gold); }
+.result-hero__sub {
+  font-style: italic; font-size: 20px; color: var(--muted);
+  max-width: 480px; margin: 0 auto;
+}
+
+/* Wheel section */
+.result-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  align-items: start;
+}
+@media (max-width: 860px) { .result-body { grid-template-columns: 1fr; gap: 48px; } }
+
+.wheel-panel {
+  position: sticky;
+  top: 88px;
+}
+.wheel-panel__container {
+  background: var(--espresso);
+  padding: 48px 32px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.wheel-panel__container::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(192,155,110,0.06), transparent 60%);
+  pointer-events: none;
+}
+.wheel-panel__title {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 32px;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+.wheel-panel__title::before, .wheel-panel__title::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: rgba(192,155,110,0.3);
+}
+
+#wheelSvg {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+}
+
+.wheel-avg {
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(244,237,224,0.08);
+  display: flex; align-items: baseline; justify-content: center; gap: 10px;
+}
+.wheel-avg__num {
+  font-family: var(--display);
+  font-size: 56px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.wheel-avg__denom {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 300;
+  color: rgba(244,237,224,0.3);
+  line-height: 1;
+}
+.wheel-avg__label {
+  font-family: var(--label); font-weight: 100;
+  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(244,237,224,0.4);
+  margin-top: 6px;
+}
+
+.wheel-actions {
+  display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;
+}
+.wheel-actions .btn { flex: 1; justify-content: center; font-size: 11px; }
+
+/* Score list */
+.scores-panel {}
+.scores-panel__title {
+  font-family: var(--label); font-weight: 100;
+  font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--muted-lt); margin-bottom: 24px;
+}
+.score-row {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: default;
+  transition: background 0.3s;
+}
+.score-row:hover { background: rgba(192, 155, 110, 0.03); margin: 0 -8px; padding: 18px 8px; }
+.score-row__num {
+  font-family: var(--display); font-style: italic;
+  font-size: 20px; font-weight: 300;
+  color: var(--gold-lt); line-height: 1;
+  width: 32px; flex-shrink: 0; text-align: center;
+}
+.score-row__info { flex: 1; min-width: 0; }
+.score-row__name {
+  font-family: var(--display);
+  font-size: 18px; font-weight: 400;
+  color: var(--ink); line-height: 1.2;
+}
+.score-row__bar {
+  height: 3px;
+  background: var(--line);
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.score-row__bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--gold);
+  transform-origin: left;
+  animation: barGrow 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.score-row__score {
+  font-family: var(--display);
+  font-size: 32px; font-weight: 300;
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 40px; text-align: right;
+}
+.score-row__score.low { color: var(--rose); }
+.score-row__score.mid { color: var(--muted); }
+.score-row__score.high { color: var(--gold); }
+
+/* Verdict */
+.verdict-panel {
+  margin-top: 48px;
+  padding: 36px;
+  background: var(--espresso);
+  color: var(--cream);
+  position: relative; overflow: hidden;
+}
+.verdict-panel::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192,155,110,0.06), transparent 60%);
+  pointer-events: none;
+}
+.verdict-panel__label {
+  font-family: var(--label); font-weight: 100;
+  font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+.verdict-panel__main {
+  font-family: var(--display); font-style: italic;
+  font-size: clamp(20px, 2.5vw, 26px); font-weight: 300;
+  line-height: 1.4;
+  color: rgba(244,237,224,0.92);
+  margin-bottom: 24px;
+  border-left: 2px solid var(--gold);
+  padding-left: 20px;
+}
+.verdict-panel__points {
+  list-style: none;
+}
+.verdict-panel__points li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(244,237,224,0.07);
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(244,237,224,0.65);
+  padding-left: 20px;
+  position: relative;
+}
+.verdict-panel__points li::before {
+  content: '—';
+  position: absolute; left: 0;
+  color: var(--gold); opacity: 0.6;
+}
+
+/* Email modal */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(30, 24, 18, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  animation: fadeOverlay 0.4s ease both;
+}
+@keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--cream);
+  padding: 48px;
+  max-width: 520px; width: 100%;
+  position: relative;
+  animation: modalIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal__close {
+  position: absolute; top: 20px; right: 20px;
+  appearance: none; background: none; border: none;
+  width: 32px; height: 32px; cursor: pointer;
+  color: var(--muted); font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+  transition: color 0.3s;
+}
+.modal__close:hover { color: var(--fg); }
+.modal__title {
+  font-size: 28px; font-weight: 300;
+  color: var(--ink); margin-bottom: 8px;
+}
+.modal__title em { color: var(--gold); font-style: italic; }
+.modal__sub {
+  font-style: italic; font-size: 16px;
+  color: var(--muted); margin-bottom: 32px; line-height: 1.5;
+}
+.modal__form { display: flex; flex-direction: column; gap: 16px; }
+.modal__input {
+  padding: 16px 20px;
+  border: 1px solid var(--line-st);
+  background: white;
+  font-family: var(--body); font-size: 17px;
+  color: var(--fg);
+  outline: none;
+  transition: border-color 0.3s;
+}
+.modal__input:focus { border-color: var(--gold); }
+.modal__input::placeholder { color: var(--muted-lt); }
+.modal__config-note {
+  font-family: var(--label); font-weight: 100;
+  font-size: 10px; letter-spacing: 0.15em;
+  color: var(--muted-lt);
+  padding: 12px 16px;
+  background: rgba(56, 42, 30, 0.04);
+  border-left: 2px solid var(--gold-lt);
+  line-height: 1.6;
+}
+.modal__success {
+  text-align: center; padding: 24px 0;
+}
+.modal__success-icon { font-size: 48px; display: block; margin-bottom: 16px; }
+.modal__success-text {
+  font-style: italic; font-size: 18px;
+  color: var(--muted); line-height: 1.5;
+}
+
+/* ──── Footer ──────────────────────────────────────────────────────── */
+.site-footer {
+  background: var(--espresso);
+  color: rgba(244,237,224,0.6);
+  padding: 64px var(--page) 48px;
+  text-align: center;
+}
+.site-footer__logo { margin-bottom: 24px; }
+.site-footer__logo svg { width: 56px; height: 56px; opacity: 0.6; }
+.site-footer__text {
+  font-style: italic; font-size: 17px;
+  color: rgba(244,237,224,0.5);
+  max-width: 400px; margin: 0 auto 24px;
+  line-height: 1.55;
+}
+.site-footer__copy {
+  font-family: var(--label); font-weight: 100;
+  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(244,237,224,0.25);
+}
+
+/* ──── SVG Wheel Styles ─────────────────────────────────────────────── */
+.w-axis      { stroke: rgba(244,237,224,0.08); stroke-width: 0.5; fill: none; }
+.w-ring      { stroke: rgba(244,237,224,0.07); stroke-width: 0.5; fill: none; }
+.w-ring-main { stroke: rgba(192,155,110,0.15); stroke-width: 0.8; fill: none; stroke-dasharray: 3 4; }
+.w-spoke     { stroke: var(--gold); stroke-width: 1.2; fill: none; stroke-linecap: round;
+               stroke-dasharray: 200; animation: drawSpoke 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.w-poly      { fill: rgba(176, 136, 120, 0.2); stroke: var(--gold); stroke-width: 1.2;
+               stroke-linejoin: round; transform-origin: center;
+               animation: polyIn 1.4s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.w-dot       { fill: var(--gold); animation: dotIn 0.5s ease both; }
+.w-label     { font-family: 'Josefin Sans', sans-serif; font-weight: 100; letter-spacing: 0.12em;
+               text-transform: uppercase; fill: rgba(244,237,224,0.4); font-size: 8px;
+               animation: fadeIn 0.5s ease both; }
+.w-score     { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
+               fill: rgba(244,237,224,0.8); animation: fadeIn 0.6s ease both; }
+.w-score.low { fill: var(--rose); }
+.w-score.high{ fill: var(--gold); }
+
+@keyframes drawSpoke  { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
+@keyframes polyIn     { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes dotIn      { from { r: 0; opacity: 0; } to { opacity: 1; } }
+@keyframes fadeIn     { from { opacity: 0; } to { opacity: 1; } }
+
+/* ──── Responsive ───────────────────────────────────────────────────── */
+@media (max-width: 680px) {
+  .site-header { padding: 0 16px; }
+  .intro-screen, .hub-screen, .q-screen,
+  .sphere-done-screen, .day-pause-screen, .result-screen {
+    padding-left: 20px; padding-right: 20px;
+  }
+  .hub-header { margin-bottom: 40px; }
+  .result-body { gap: 40px; }
+  .verdict-panel { padding: 28px 24px; }
+  .modal { padding: 32px 24px; }
+  .wheel-panel { position: static; }
+}
+</style>
+</head>
+<body>
+<header class="site-header" id="siteHeader" style="display:none">
+  <div class="site-header__logo" id="logoBtn">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="40" r="36" stroke="#C09B6E" stroke-width="0.8"/>
+      <circle cx="40" cy="40" r="31" stroke="#C09B6E" stroke-width="0.35" stroke-dasharray="2.5 3"/>
+      <text x="40" y="29" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="6" letter-spacing="3.5" fill="#C09B6E" font-weight="300">КЛАН</text>
+      <line x1="20" y1="36" x2="60" y2="36" stroke="#C09B6E" stroke-width="0.5"/>
+      <circle cx="17" cy="36" r="1.8" fill="#C09B6E"/>
+      <circle cx="63" cy="36" r="1.8" fill="#C09B6E"/>
+      <text x="40" y="55" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="18" letter-spacing="2" fill="#C09B6E" font-style="italic" font-weight="300">БЧДТ</text>
+      <line x1="26" y1="61" x2="54" y2="61" stroke="#C09B6E" stroke-width="0.4"/>
+      <text x="40" y="70" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="5" letter-spacing="2.5" fill="#C09B6E" font-weight="100">ЖУРНАЛ</text>
+    </svg>
+    <span class="site-header__logotype">БЧДТ</span>
+  </div>
+  <nav class="site-header__nav">
+    <div class="site-header__progress">
+      <div class="progress-dots" id="headerDots"></div>
+    </div>
+  </nav>
+</header>
+
+<div id="app"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+/* =====================================================================
+   CONFIG — замени на свои значения из emailjs.com
+   Инструкция в README.md
+   ===================================================================== */
+const CFG = {
+  emailjs_key:     '',           // public key из emailjs.com → Account → API Keys
+  emailjs_service: '',           // Service ID
+  emailjs_tpl:     '',           // Template ID
+  owner_email:     '',           // твой email — получишь каждый результат
+};
+
+/* =====================================================================
+   DATA — 8 сфер × 3 вопроса
+   ===================================================================== */
+const SPHERES = [
+  {
+    id: 'health', roman: 'I', name: 'Здоровье',
+    hint: 'Тело. Сон. Сигналы, которые мы откладываем.',
+    comment: (s) => s >= 8 ? 'Твоё тело в фокусе. Это не само собой разумеется.' :
+      s >= 6 ? 'Ты слышишь тело, хотя не всегда успеваешь ответить.' :
+      s >= 4 ? 'Тело давно что-то просит. Оно терпеливо ждёт.' :
+      'Тело накопило много. И оно всё равно тебя несёт.',
+    questions: [
+      {
+        text: 'Прямо сейчас, в этот момент — что ты чувствуешь в своём теле?',
+        hint: 'Не "в целом". Прямо сейчас.',
+        opts: [
+          { t: 'Усталость и тяжесть. Хочется просто лечь.', s: 2 },
+          { t: 'Привычное напряжение — плечи, голова, шея.', s: 3 },
+          { t: 'Нейтрально. Просто существую, не замечаю.', s: 5 },
+          { t: 'Скорее хорошо — небольшой дискомфорт, но ресурс есть.', s: 7 },
+          { t: 'Лёгкость и присутствие.', s: 10 }
+        ]
+      },
+      {
+        text: 'Твой сон — он восстанавливает тебя?',
+        hint: 'Не сколько часов. Качество.',
+        opts: [
+          { t: 'Я не помню, когда просыпалась отдохнувшей.', s: 1 },
+          { t: 'Засыпаю тяжело, просыпаюсь уставшей. Сон — провал в темноту.', s: 3 },
+          { t: 'Нестабильно. Иногда хорошо, чаще нет.', s: 5 },
+          { t: 'Чаще всего утром есть ресурс.', s: 8 },
+          { t: 'Да. Мой сон глубокий и настоящий.', s: 10 }
+        ]
+      },
+      {
+        text: 'Как часто тело подаёт сигналы, которые ты игнорируешь?',
+        hint: 'Боль, усталость, зажатость — те, которые "некогда замечать".',
+        opts: [
+          { t: 'Постоянно. Слышу, но нет возможности остановиться.', s: 1 },
+          { t: 'Часто. Знаю, что надо — и всё равно не делаю.', s: 3 },
+          { t: 'Иногда прислушиваюсь, иногда нет.', s: 5 },
+          { t: 'Редко — стараюсь замечать и реагировать.', s: 8 },
+          { t: 'Слышу своё тело и отвечаю на его потребности.', s: 10 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'money', roman: 'II', name: 'Деньги',
+    hint: 'Безопасность. Контроль. Первое ощущение.',
+    comment: (s) => s >= 8 ? 'Деньги для тебя — это ресурс, а не тревога. Это важно.' :
+      s >= 6 ? 'Есть устойчивость, хотя тревога иногда заходит.' :
+      s >= 4 ? 'Финансовый фон забирает больше энергии, чем кажется.' :
+      'Деньги — это место, где живёт много напряжения. Это честно.',
+    questions: [
+      {
+        text: 'Когда ты думаешь о деньгах — что приходит первым?',
+        hint: 'Первое ощущение, а не правильный ответ.',
+        opts: [
+          { t: 'Тревога. «Вдруг не хватит».', s: 2 },
+          { t: 'Тяжесть или стыд. Кажется, у всех лучше.', s: 2 },
+          { t: 'Нейтрально — просто инструмент.', s: 5 },
+          { t: 'Спокойствие. Я контролирую ситуацию.', s: 8 },
+          { t: 'Ресурс и свобода. Деньги работают на мою жизнь.', s: 10 }
+        ]
+      },
+      {
+        text: 'Сколько месяцев ты в финансовой безопасности без дохода?',
+        hint: 'Реальная подушка, не "должна быть".',
+        opts: [
+          { t: 'Нет никакой подушки.', s: 1 },
+          { t: 'Меньше месяца.', s: 2 },
+          { t: '1–3 месяца.', s: 5 },
+          { t: '3–6 месяцев — есть устойчивость.', s: 7 },
+          { t: 'Больше полугода. Я спокойна.', s: 10 }
+        ]
+      },
+      {
+        text: 'Деньги идут туда, куда ты решаешь — или они просто "утекают"?',
+        hint: 'Без самооценки. Просто факт.',
+        opts: [
+          { t: 'Я не понимаю, куда они деваются.', s: 1 },
+          { t: 'Примерно понимаю, но контроля нет.', s: 3 },
+          { t: 'Веду учёт, но часто отклоняюсь от плана.', s: 6 },
+          { t: 'Деньги идут по моим приоритетам — осознанно.', s: 9 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'career', roman: 'III', name: 'Реализация',
+    hint: 'Дело, путь, «хочу» vs «надо».',
+    comment: (s) => s >= 8 ? 'Ты делаешь своё дело. Это видно.' :
+      s >= 6 ? 'Твоё есть, хотя оно иногда теряется в "надо".' :
+      s >= 4 ? 'Где-то между чужим сценарием и своим — пока ближе к чужому.' :
+      'Реализация сейчас — это то, что сильно болит или сильно ждёт.',
+    questions: [
+      {
+        text: 'Есть ли в твоей жизни дело, в котором ты чувствуешь себя живой?',
+        hint: 'Не "надо" и не "полезно". Именно живой.',
+        opts: [
+          { t: 'Нет. Я давно это потеряла.', s: 1 },
+          { t: 'Было, но сейчас нет времени и сил.', s: 3 },
+          { t: 'Есть что-то, но я там редкий гость.', s: 5 },
+          { t: 'Да — и я туда периодически возвращаюсь.', s: 8 },
+          { t: 'Да. Это занимает важное место в моей жизни.', s: 10 }
+        ]
+      },
+      {
+        text: 'Ты движешься в направлении, которое выбрала ты?',
+        hint: 'Или в том, которое выбрали обстоятельства, ожидания, "так получилось".',
+        opts: [
+          { t: 'Я живу по чужому сценарию, и это давит.', s: 1 },
+          { t: 'Чаще делаю то, чего ожидают, — не то, чего хочу.', s: 3 },
+          { t: 'Есть своё, но многое — под давлением извне.', s: 5 },
+          { t: 'В основном иду своей дорогой.', s: 8 },
+          { t: 'Я строю свою жизнь осознанно и своими руками.', s: 10 }
+        ]
+      },
+      {
+        text: 'Когда ты последний раз говорила "нет" тому, что не твоё?',
+        hint: 'Не думала. Именно сказала.',
+        opts: [
+          { t: 'Не помню или это почти не бывает.', s: 1 },
+          { t: 'Очень редко — и потом долго чувствую вину.', s: 3 },
+          { t: 'Иногда получается, но это стоит усилий.', s: 5 },
+          { t: 'Умею отказывать — хотя не всегда легко.', s: 8 },
+          { t: 'Говорю "нет" лишнему легко и без сожаления.', s: 10 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'rel', roman: 'IV', name: 'Отношения',
+    hint: 'Близость. Одиночество в толпе. Настоящесть.',
+    comment: (s) => s >= 8 ? 'Рядом есть люди, с которыми можно быть настоящей. Это редкость.' :
+      s >= 6 ? 'Связь есть, хотя иногда ты чувствуешь себя одинокой.' :
+      s >= 4 ? 'Много общения — и при этом ощущение, что тебя мало кто видит.' :
+      'Одиночество сейчас — это реальная часть твоей жизни.',
+    questions: [
+      {
+        text: 'Есть ли рядом человек, которому можно показать себя без маски?',
+        hint: 'Не "в целом хороший". Тот, с кем не нужно держать лицо.',
+        opts: [
+          { t: 'Нет. Я всегда держу лицо.', s: 1 },
+          { t: 'Раньше был — сейчас чувствую себя одинокой.', s: 2 },
+          { t: 'Есть, но я редко открываюсь.', s: 5 },
+          { t: 'Да, один-два таких человека.', s: 8 },
+          { t: 'Да. Рядом люди, с которыми я настоящая.', s: 10 }
+        ]
+      },
+      {
+        text: 'После общения с близкими ты чаще чувствуешь...',
+        hint: 'Честно. Среднее по последнему месяцу.',
+        opts: [
+          { t: 'Истощение. Хочется уединиться.', s: 2 },
+          { t: 'Обязанность — будто отработала роль.', s: 3 },
+          { t: 'По-разному, нет устойчивого ощущения.', s: 5 },
+          { t: 'Тепло и достаточность.', s: 8 },
+          { t: 'Наполненность. Рада, что они есть.', s: 10 }
+        ]
+      },
+      {
+        text: 'Ты помнишь, когда говорила близким о том, что важно именно тебе?',
+        hint: 'Не о делах, детях, планах. О себе — о своём состоянии, желаниях, нуждах.',
+        opts: [
+          { t: 'Я не говорю о своих нуждах — некому, нет сил, не привыкла.', s: 1 },
+          { t: 'Говорю редко. В основном держу в себе.', s: 3 },
+          { t: 'Иногда говорю, иногда нет — непостоянно.', s: 5 },
+          { t: 'Чаще говорю. Меня слышат.', s: 8 },
+          { t: 'У меня есть пространство, где можно быть собой.', s: 10 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'state', roman: 'V', name: 'Состояние',
+    hint: 'Внутренний фон. Тревога. Доступ к радости.',
+    comment: (s) => s >= 8 ? 'Внутри есть устойчивость. Это твой настоящий ресурс.' :
+      s >= 6 ? 'Бывают хорошие дни — и это уже важно.' :
+      s >= 4 ? 'Ты держишься. Умело. Но внутри уже давно нет выдоха.' :
+      'Внутри сейчас тяжело. И это не слабость — это сигнал.',
+    questions: [
+      {
+        text: 'Каков твой внутренний фон большую часть дней?',
+        hint: 'Не редкие хорошие моменты. Фон.',
+        opts: [
+          { t: 'Постоянная усталость. Ощущение, что держусь.', s: 1 },
+          { t: 'Тревога и внутренний контроль — нельзя расслабиться.', s: 2 },
+          { t: 'Нейтрально. Ни хорошо ни плохо — просто функционирую.', s: 5 },
+          { t: 'Чаще спокойствие с редкими просадками.', s: 8 },
+          { t: 'Устойчивость, наполненность, ощущение своей жизни.', s: 10 }
+        ]
+      },
+      {
+        text: 'Как часто ты чувствуешь что-то похожее на радость или лёгкость?',
+        hint: 'Не от достижения. Просто радость.',
+        opts: [
+          { t: 'Почти никогда. Я уже не помню это ощущение.', s: 1 },
+          { t: 'Редко. Мелькает — и быстро исчезает.', s: 3 },
+          { t: 'Иногда бывает, но непредсказуемо.', s: 5 },
+          { t: 'Достаточно часто, чтобы помнить, что это возможно.', s: 8 },
+          { t: 'Регулярно. У меня есть доступ к радости.', s: 10 }
+        ]
+      },
+      {
+        text: 'Когда совсем тяжело — есть то, что по-настоящему помогает?',
+        hint: 'Не терпение. Что-то, что реально восстанавливает.',
+        opts: [
+          { t: 'Нет. Я просто терплю или "вываливаюсь".', s: 1 },
+          { t: 'Есть деструктивные способы — еда, скролл, алкоголь.', s: 2 },
+          { t: 'Есть что-то, но оно не всегда работает.', s: 5 },
+          { t: 'Есть практики или люди, к которым я обращаюсь.', s: 8 },
+          { t: 'Я умею поддерживать себя и прошу помощи.', s: 10 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'self', roman: 'VI', name: 'Я для себя',
+    hint: 'Обещания себе. Приоритет. Время только своё.',
+    comment: (s) => s >= 8 ? 'Ты в числе своих приоритетов. Это не эгоизм — это основа.' :
+      s >= 6 ? 'Ты стараешься думать о себе, хотя иногда ставишь себя последней.' :
+      s >= 4 ? 'Себя откладываешь. Иногда это ощущается как привычка.' :
+      'Тебя нет в твоём собственном списке. Это важно заметить.',
+    questions: [
+      {
+        text: 'Ты в конце своего списка приоритетов?',
+        hint: 'Сначала все вокруг — потом, если останется, ты.',
+        opts: [
+          { t: 'Всегда. Для себя я — последнее.', s: 1 },
+          { t: 'Чаще да. Сначала все вокруг.', s: 3 },
+          { t: 'По-разному. Иногда вспоминаю о себе.', s: 5 },
+          { t: 'Стараюсь ставить себя в список.', s: 7 },
+          { t: 'Я — в числе приоритетов. Без вины.', s: 10 }
+        ]
+      },
+      {
+        text: 'Есть ли в твоём дне время, которое принадлежит только тебе?',
+        hint: 'Не "пока все спят". Осознанное, выбранное.',
+        opts: [
+          { t: 'Нет. Я ворую минуты у сна.', s: 1 },
+          { t: 'Изредка — только если "повезёт".', s: 3 },
+          { t: 'Иногда получается что-то выкроить.', s: 5 },
+          { t: 'Да, своё время есть большинство дней.', s: 8 },
+          { t: 'Да. Мои часы встроены в жизнь как норма.', s: 10 }
+        ]
+      },
+      {
+        text: 'Из обещаний себе за последний месяц — сколько ты выполнила?',
+        hint: 'Врач, отдых, тело, маленькие желания. Именно себе, не другим.',
+        opts: [
+          { t: 'Почти ни одного.', s: 1 },
+          { t: 'Треть или меньше.', s: 3 },
+          { t: 'Примерно половину.', s: 5 },
+          { t: 'Большинство — я стараюсь держать слово себе.', s: 8 },
+          { t: 'Почти все. Я верна себе.', s: 10 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'env', roman: 'VII', name: 'Среда',
+    hint: 'Люди вокруг. Пространство. «Свои».',
+    comment: (s) => s >= 8 ? 'Твоя среда тебя поддерживает. Это не случайность — это твой выбор.' :
+      s >= 6 ? 'Есть несколько своих — и они держат.' :
+      s >= 4 ? 'Окружение нейтральное. "Своих" мало.' :
+      'Среда сейчас скорее забирает, чем даёт.',
+    questions: [
+      {
+        text: 'Люди, с которыми ты проводишь больше всего времени — они тебя наполняют?',
+        hint: 'После общения с ними больше или меньше тебя?',
+        opts: [
+          { t: 'Нет. Большинство истощают.', s: 1 },
+          { t: 'Скорее нет. Чувствую себя одинокой среди людей.', s: 3 },
+          { t: 'Нейтрально. "Своих" почти нет.', s: 5 },
+          { t: 'Есть несколько близких по духу — и это держит.', s: 8 },
+          { t: 'Меня окружают люди, рядом с которыми хорошо быть.', s: 10 }
+        ]
+      },
+      {
+        text: 'Ты можешь быть собой в своём окружении?',
+        hint: 'Без упрощения, без масок, без «надо соответствовать».',
+        opts: [
+          { t: 'Нет. Постоянно подстраиваюсь и упрощаю себя.', s: 1 },
+          { t: 'Редко. В основном играю роль.', s: 3 },
+          { t: 'С некоторыми могу, с большинством — нет.', s: 5 },
+          { t: 'Чаще да — меня принимают.', s: 8 },
+          { t: 'Да. Мне не нужно притворяться или объяснять себя.', s: 10 }
+        ]
+      },
+      {
+        text: 'Твоё физическое пространство — дом, рабочее место — тебя радует?',
+        hint: 'Оно восстанавливает — или ты его просто не замечаешь?',
+        opts: [
+          { t: 'Нет. Я давно перестала замечать, где живу.', s: 1 },
+          { t: 'Скорее нет. Хочется перемен, но сил нет.', s: 3 },
+          { t: 'Нейтрально. Не плохо, но не вдохновляет.', s: 5 },
+          { t: 'Да, в основном мне там хорошо.', s: 8 },
+          { t: 'Моё пространство — отражение меня. Оно восстанавливает.', s: 10 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'rest', roman: 'VIII', name: 'Отдых',
+    hint: 'Настоящее восстановление. Пауза без вины.',
+    comment: (s) => s >= 8 ? 'Ты умеешь останавливаться. Это не лень — это мудрость.' :
+      s >= 6 ? 'Отдых бывает, хотя иногда он ощущается как роскошь.' :
+      s >= 4 ? 'Ты скорее отвлекаешься, чем отдыхаешь.' :
+      'Ты давно не отдыхала по-настоящему. Тело это помнит.',
+    questions: [
+      {
+        text: 'Как ты обычно "восстанавливаешься"?',
+        hint: 'Не как хочется. Как на самом деле происходит.',
+        opts: [
+          { t: 'Отрубаюсь от усталости. Скролю, ем — лишь бы не думать.', s: 1 },
+          { t: 'Сплю при любой возможности, но отдыхом это не назову.', s: 2 },
+          { t: 'Скорее отвлекаюсь, чем восстанавливаюсь.', s: 4 },
+          { t: 'Есть что-то рабочее — прогулки, тихие вечера.', s: 7 },
+          { t: 'У меня есть осознанные практики отдыха.', s: 10 }
+        ]
+      },
+      {
+        text: 'Когда ты последний раз отдыхала без чувства вины?',
+        hint: 'Не "заболела, пришлось". Выбрала отдых — и не испытывала вину.',
+        opts: [
+          { t: 'Никогда — или я уже не помню.', s: 1 },
+          { t: 'Год и больше назад.', s: 3 },
+          { t: 'Несколько месяцев назад.', s: 5 },
+          { t: 'В этом месяце — было такое.', s: 8 },
+          { t: 'Отдых без вины для меня — норма, а не исключение.', s: 10 }
+        ]
+      },
+      {
+        text: 'Ты умеешь останавливаться — или тебе нужна причина?',
+        hint: '"Можно отдохнуть, когда всё сделано" — это не отдых.',
+        opts: [
+          { t: 'Нет. Остановка только когда тело не выдерживает.', s: 1 },
+          { t: 'Почти нет. Жду разрешения или повода.', s: 3 },
+          { t: 'Иногда получается — хотя внутри всё равно давление.', s: 5 },
+          { t: 'Умею — хотя иногда сложно выключить голос "надо".', s: 8 },
+          { t: 'Да. Я практикую паузу без оправданий.', s: 10 }
+        ]
+      }
+    ]
+  }
+];
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const LS_KEY = 'bcdt_wheel_v2';
+
+function loadState() {
+  try { const d = localStorage.getItem(LS_KEY); return d ? JSON.parse(d) : null; } catch { return null; }
+}
+function saveState(s) {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch {}
+}
+function clearState() {
+  try { localStorage.removeItem(LS_KEY); } catch {}
+}
+
+function freshState() {
+  return {
+    answers:   {},   // 'health_0': 7
+    completed: [],   // ['health','money']
+    scores:    {},   // {health: 6.3}
+    date:      null, // YYYY-MM-DD last session
+    todayCount: 0    // spheres completed today
+  };
+}
+
+let ST = loadState() || freshState();
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function resetDailyIfNeeded() {
+  const today = todayStr();
+  if (ST.date !== today) { ST.todayCount = 0; ST.date = today; saveState(ST); }
+}
+
+/* =====================================================================
+   ROUTER / TRANSITIONS
+   ===================================================================== */
+let currentSphere = null; // sphere object being worked on
+let currentQIdx   = 0;
+
+function go(renderFn, ...args) {
+  const app = document.getElementById('app');
+  const old = app.querySelector('.screen');
+  if (old) {
+    old.classList.add('screen-out');
+    setTimeout(() => { app.innerHTML = ''; renderFn(...args); updateHeader(); }, 380);
+  } else {
+    renderFn(...args);
+    updateHeader();
+  }
+}
+
+function updateHeader() {
+  const hdr = document.getElementById('siteHeader');
+  const onIntro = document.querySelector('.intro-screen');
+  hdr.style.display = onIntro ? 'none' : 'flex';
+  // dots
+  const dots = document.getElementById('headerDots');
+  if (dots) {
+    dots.innerHTML = SPHERES.map(sph =>
+      `<span class="${ST.completed.includes(sph.id) ? 'done' : (currentSphere && currentSphere.id === sph.id ? 'active' : '')}"></span>`
+    ).join('');
+  }
+}
+
+/* =====================================================================
+   LOGO SVG (inline, reused)
+   ===================================================================== */
+const LOGO_SVG = `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="0.8"/>
+  <circle cx="40" cy="40" r="31" stroke="currentColor" stroke-width="0.35" stroke-dasharray="2.5 3"/>
+  <text x="40" y="29" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="6" letter-spacing="3.5" fill="currentColor" font-weight="300">КЛАН</text>
+  <line x1="20" y1="36" x2="60" y2="36" stroke="currentColor" stroke-width="0.5"/>
+  <circle cx="17" cy="36" r="1.8" fill="currentColor"/>
+  <circle cx="63" cy="36" r="1.8" fill="currentColor"/>
+  <text x="40" y="55" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="18" letter-spacing="2" fill="currentColor" font-style="italic" font-weight="300">БЧДТ</text>
+  <line x1="26" y1="61" x2="54" y2="61" stroke="currentColor" stroke-width="0.4"/>
+  <text x="40" y="70" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size="5" letter-spacing="2.5" fill="currentColor" font-weight="100">ЖУРНАЛ</text>
+</svg>`;
+
+/* Botanical ornament SVG */
+const ORN = `<svg class="orn" viewBox="0 0 280 16" xmlns="http://www.w3.org/2000/svg">
+  <line x1="0" y1="8" x2="108" y2="8" stroke="currentColor" stroke-width="0.6"/>
+  <circle cx="116" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="0.6"/>
+  <circle cx="124" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="0.6"/>
+  <circle cx="132" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="0.6"/>
+  <circle cx="140" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="0.6"/>
+  <circle cx="148" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="0.6"/>
+  <line x1="156" y1="8" x2="280" y2="8" stroke="currentColor" stroke-width="0.6"/>
+</svg>`;
+
+/* =====================================================================
+   SCREENS
+   ===================================================================== */
+
+/* ── INTRO ─────────────────────────────────────────────────────────── */
+function renderIntro() {
+  const app = document.getElementById('app');
+  app.innerHTML = `
+<div class="screen intro-screen">
+  <div class="intro__badge" style="color:var(--gold)">${LOGO_SVG.replace(/viewBox/, 'width="96" height="96" viewBox')}</div>
+  <h1 class="display intro__headline">Твоё <em>колесо</em></h1>
+  <p class="display-italic intro__sub-headline">баланса</p>
+  <div class="intro__orn" style="color:var(--gold)">${ORN}</div>
+  <p class="intro__desc">
+    Восемь сфер твоей жизни. Несколько вопросов о каждой.<br>
+    Честно с собой — в своём темпе, без давления.
+  </p>
+  <div class="intro__notes">
+    <div class="intro__note">
+      <span class="display intro__note-num">8</span>
+      <span class="intro__note-label label-xs">сфер жизни</span>
+    </div>
+    <div class="intro__note">
+      <span class="display intro__note-num">24</span>
+      <span class="intro__note-label label-xs">вопроса</span>
+    </div>
+    <div class="intro__note">
+      <span class="display intro__note-num">1–2</span>
+      <span class="intro__note-label label-xs">сферы в день</span>
+    </div>
+  </div>
+  <div class="intro__cta">
+    <button class="btn btn-primary" id="startBtn">
+      <span>Начать</span>
+      <svg width="16" height="1" viewBox="0 0 16 1"><line x1="0" y1="0.5" x2="16" y2="0.5" stroke="currentColor"/></svg>
+    </button>
+  </div>
+</div>`;
+  document.getElementById('startBtn').onclick = () => {
+    resetDailyIfNeeded();
+    go(renderHub);
+  };
+  updateHeader();
+}
+
+/* ── HUB ───────────────────────────────────────────────────────────── */
+function renderHub() {
+  resetDailyIfNeeded();
+  const done = ST.completed.length;
+  const total = SPHERES.length;
+  const allDone = done === total;
+  const circumference = 2 * Math.PI * 44; // r=44
+  const dash = (done / total) * circumference;
+
+  const dotsHtml = SPHERES.map(sph =>
+    `<span class="${ST.completed.includes(sph.id) ? 'done' : ''}"></span>`
+  ).join('');
+
+  // Find first undone sphere
+  const nextSph = SPHERES.find(s => !ST.completed.includes(s.id));
+
+  const gridHtml = SPHERES.map((sph, i) => {
+    const isDone  = ST.completed.includes(sph.id);
+    const score   = ST.scores[sph.id];
+    const cls     = isDone ? 'done' : (nextSph && nextSph.id === sph.id ? 'active' : 'available');
+    const status  = isDone ? `Завершено · ${score.toFixed(1)}` : (cls === 'active' ? 'Открыта · начать' : 'Ожидает');
+    return `
+      <div class="sphere-card ${cls}" data-id="${sph.id}">
+        ${isDone ? `<div class="sphere-card__check"></div>` : score ? `<div class="sphere-card__score">${score.toFixed(0)}</div>` : ''}
+        <div class="sphere-card__num">${sph.roman}</div>
+        <div class="sphere-card__name">${sph.name}</div>
+        <div class="sphere-card__desc">${sph.hint}</div>
+        <div class="sphere-card__status label-xs">${status}</div>
+      </div>`;
+  }).join('');
+
+  const dayNoteHtml = ST.todayCount >= 2 && !allDone ? `
+    <div class="hub-day-note">
+      <span class="hub-day-note__icon">✦</span>
+      <p class="hub-day-note__text">
+        На сегодня <strong>достаточно</strong> — ты уже прошла две сферы. Возвращайся завтра или продолжи сейчас, если хочется.
+      </p>
+    </div>` : '';
+
+  const ctaHtml = allDone
+    ? `<div style="text-align:center; margin-top:48px">
+        <button class="btn btn-primary" id="showResultBtn">Посмотреть моё колесо</button>
+      </div>`
+    : nextSph ? `<div style="text-align:center; margin-top:48px">
+        <button class="btn btn-primary" id="continueBtn">Продолжить — ${nextSph.name}</button>
+      </div>` : '';
+
+  const app = document.getElementById('app');
+  app.innerHTML = `
+<div class="screen hub-screen">
+  <div class="hub-header">
+    <p class="label-sm hub-header__eyebrow" style="color:var(--gold)">Клан БЧДТ · Твой прогресс</p>
+    <h1 class="display hub-header__title"><em>${done}</em> из ${total} сфер</h1>
+    <p class="hub-header__sub">Каждая сфера — три вопроса. В своём темпе.</p>
+  </div>
+
+  <div class="hub-ring-wrap">
+    <div class="hub-ring">
+      <svg width="120" height="120" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" stroke="var(--line-st)" stroke-width="4" fill="none"/>
+        <circle cx="50" cy="50" r="44" stroke="var(--gold)" stroke-width="4" fill="none"
+          stroke-dasharray="${dash.toFixed(2)} ${(circumference - dash).toFixed(2)}"
+          stroke-linecap="round"
+          style="transition: stroke-dasharray 1s ease; transform-origin: center;"/>
+      </svg>
+      <div class="hub-ring__center">
+        <span class="hub-ring__num">${done}</span>
+        <span class="hub-ring__label">/ ${total}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hub-grid">${gridHtml}</div>
+  ${dayNoteHtml}
+  ${ctaHtml}
+</div>`;
+
+  // Sphere cards click
+  app.querySelectorAll('.sphere-card:not(.done):not(.locked)').forEach(card => {
+    card.onclick = () => {
+      const id = card.dataset.id;
+      const sph = SPHERES.find(s => s.id === id);
+      if (sph) startSphere(sph);
+    };
+  });
+
+  if (allDone) {
+    document.getElementById('showResultBtn').onclick = () => go(renderResult);
+  } else if (document.getElementById('continueBtn')) {
+    document.getElementById('continueBtn').onclick = () => startSphere(nextSph);
+  }
+
+  // Click done cards to re-view (no-op or could show detail)
+  document.getElementById('logoBtn') && (document.getElementById('logoBtn').onclick = () => go(renderIntro));
+}
+
+/* ── START SPHERE ──────────────────────────────────────────────────── */
+function startSphere(sph) {
+  currentSphere = sph;
+  currentQIdx   = 0;
+  go(renderQuestion, sph, 0);
+}
+
+/* ── QUESTION ──────────────────────────────────────────────────────── */
+function renderQuestion(sph, qIdx) {
+  const q = sph.questions[qIdx];
+  const totalQ = sph.questions.length;
+  const ansKey = `${sph.id}_${qIdx}`;
+  const prevAns = ST.answers[ansKey];
+
+  const dotsHtml = Array.from({length: totalQ}, (_, i) =>
+    `<span class="${i < qIdx ? 'done' : (i === qIdx ? 'active' : '')}"></span>`
+  ).join('');
+
+  const optsHtml = q.opts.map((o, i) =>
+    `<button class="q-opt${prevAns === o.s ? ' selected' : ''}" data-score="${o.s}" data-idx="${i}">
+      <span class="q-opt__marker"></span>
+      <span class="q-opt__text">${o.t}</span>
+    </button>`
+  ).join('');
+
+  const app = document.getElementById('app');
+  app.innerHTML = `
+<div class="screen q-screen">
+  <div class="q-header">
+    <div class="q-sphere-tag">
+      <span class="display-italic q-sphere-roman">${sph.roman}</span>
+      <span class="label-sm q-sphere-name">${sph.name}</span>
+    </div>
+    <div class="q-progress-dots">${dotsHtml}</div>
+  </div>
+  <div class="q-card">
+    <h2 class="display q-text">${q.text}</h2>
+    ${q.hint ? `<p class="q-hint">${q.hint}</p>` : ''}
+    <div class="q-options">${optsHtml}</div>
+    <div class="q-nav">
+      <button class="q-back-btn" id="qBackBtn" ${qIdx === 0 ? 'disabled' : ''}>Назад</button>
+      <span class="q-counter label-xs">${qIdx + 1} / ${totalQ}</span>
+    </div>
+  </div>
+</div>`;
+
+  // Option click
+  app.querySelectorAll('.q-opt').forEach(btn => {
+    btn.onclick = () => {
+      const score = +btn.dataset.score;
+      ST.answers[ansKey] = score;
+      saveState(ST);
+      app.querySelectorAll('.q-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      setTimeout(() => {
+        if (qIdx + 1 < totalQ) {
+          go(renderQuestion, sph, qIdx + 1);
+        } else {
+          finishSphere(sph);
+        }
+      }, 340);
+    };
+  });
+
+  document.getElementById('qBackBtn').onclick = () => {
+    if (qIdx > 0) go(renderQuestion, sph, qIdx - 1);
+    else go(renderHub);
+  };
+}
+
+/* ── FINISH SPHERE ─────────────────────────────────────────────────── */
+function finishSphere(sph) {
+  // Compute score
+  const qs = sph.questions;
+  let sum = 0, count = 0;
+  qs.forEach((_, i) => {
+    const v = ST.answers[`${sph.id}_${i}`];
+    if (v !== undefined) { sum += v; count++; }
+  });
+  const score = count > 0 ? sum / count : 0;
+  ST.scores[sph.id] = score;
+  if (!ST.completed.includes(sph.id)) {
+    ST.completed.push(sph.id);
+    ST.todayCount++;
+  }
+  saveState(ST);
+
+  const allDone = ST.completed.length === SPHERES.length;
+  go(renderSphereDone, sph, score, allDone);
+}
+
+/* ── SPHERE DONE ───────────────────────────────────────────────────── */
+function renderSphereDone(sph, score, allDone) {
+  const shouldPause = ST.todayCount >= 2 && !allDone;
+  const comment = sph.comment(score);
+  const nextSph = SPHERES.find(s => !ST.completed.includes(s.id));
+
+  const nextBtnHtml = !allDone && nextSph
+    ? `<button class="btn btn-outline" id="nextSphBtn">Следующая · ${nextSph.name}</button>` : '';
+  const resultBtnHtml = allDone
+    ? `<button class="btn btn-primary" id="seeResultBtn">Посмотреть моё колесо</button>` : '';
+  const hubBtnHtml = `<button class="btn btn-ghost" id="toHubBtn">В обзор сфер</button>`;
+
+  const app = document.getElementById('app');
+  app.innerHTML = `
+<div class="screen sphere-done-screen">
+  <div class="sphere-done-inner">
+    <div class="sphere-done__eyebrow label-xs" style="color:var(--gold)">${sph.roman} · ${sph.name}</div>
+    <span class="display sphere-done__score">${score.toFixed(1)}</span>
+    <p class="sphere-done__score-label">из 10</p>
+    <h2 class="display sphere-done__name">${sph.name}</h2>
+    <div class="sphere-done__line"></div>
+    <p class="sphere-done__comment">${comment}</p>
+    <div class="sphere-done__actions">
+      ${resultBtnHtml}
+      ${nextBtnHtml}
+      ${hubBtnHtml}
+    </div>
+  </div>
+</div>`;
+
+  document.getElementById('toHubBtn').onclick = () => go(renderHub);
+  const nb = document.getElementById('nextSphBtn');
+  if (nb) nb.onclick = () => {
+    if (shouldPause) go(renderDayPause, nextSph);
+    else startSphere(nextSph);
+  };
+  const rb = document.getElementById('seeResultBtn');
+  if (rb) rb.onclick = () => go(renderResult);
+}
+
+/* ── DAY PAUSE ─────────────────────────────────────────────────────── */
+function renderDayPause(nextSph) {
+  const nextStr = new Date(Date.now() + 86400000)
+    .toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  const app = document.getElementById('app');
+  app.innerHTML = `
+<div class="screen day-pause-screen">
+  <div class="day-pause-inner">
+    <span class="day-pause__icon">✦</span>
+    <h2 class="display day-pause__title">На сегодня<br><em>достаточно</em></h2>
+    <p class="day-pause__subtitle">
+      Ты прошла две сферы. Это хорошее завершение дня.<br>
+      Возвращайся завтра — с той же лёгкостью.
+    </p>
+    <p class="day-pause__date label-xs">${nextStr}</p>
+    <div class="day-pause__actions">
+      <button class="btn btn-primary" id="resumeBtn">Продолжить сейчас</button>
+      <button class="btn btn-ghost" id="toHubBtn2">В обзор</button>
+    </div>
+  </div>
+</div>`;
+
+  document.getElementById('resumeBtn').onclick = () => startSphere(nextSph);
+  document.getElementById('toHubBtn2').onclick = () => go(renderHub);
+}
+
+/* ── RESULT ─────────────────────────────────────────────────────────── */
+function renderResult() {
+  const scores = SPHERES.map(sph => ({
+    ...sph,
+    score: ST.scores[sph.id] || 0
+  }));
+  const avg = scores.reduce((a, s) => a + s.score, 0) / scores.length;
+  const verdict = genVerdict(scores, avg);
+
+  const wheelSvgStr = buildWheelSvg(scores, false);
+
+  const scoresHtml = scores.map(s => {
+    const pct = (s.score / 10) * 100;
+    const cls = s.score < 4 ? 'low' : s.score >= 7 ? 'high' : 'mid';
+    const delay = `animation-delay:${scores.indexOf(s) * 0.08}s`;
+    return `
+      <div class="score-row">
+        <span class="score-row__num">${s.roman}</span>
+        <div class="score-row__info">
+          <div class="score-row__name">${s.name}</div>
+          <div class="score-row__bar">
+            <div class="score-row__bar-fill" style="width:${pct}%;${delay}"></div>
+          </div>
+        </div>
+        <span class="score-row__score ${cls}">${s.score.toFixed(1)}</span>
+      </div>`;
+  }).join('');
+
+  const pointsHtml = verdict.points.map(p => `<li>${p}</li>`).join('');
+
+  const app = document.getElementById('app');
+  app.innerHTML = `
+<div class="screen result-screen">
+  <div class="result-hero">
+    <p class="label-sm result-hero__eyebrow">Клан БЧДТ</p>
+    <h1 class="display result-hero__title">Твоё <em>колесо</em> баланса</h1>
+    <p class="result-hero__sub">Картина твоей жизни прямо сейчас</p>
+  </div>
+
+  <div class="result-body">
+    <div class="wheel-panel">
+      <div class="wheel-panel__container">
+        <div class="wheel-panel__title">колесо</div>
+        <div id="wheelSvgWrap">${wheelSvgStr}</div>
+        <div class="wheel-avg">
+          <span class="wheel-avg__num">${avg.toFixed(1)}</span>
+          <span class="wheel-avg__denom">/ 10</span>
+        </div>
+        <div class="wheel-avg__label label-xs" style="text-align:center;color:rgba(244,237,224,0.35);margin-top:4px">средний балл</div>
+        <div class="wheel-actions">
+          <button class="btn btn-outline" id="downloadBtn">↓ Скачать</button>
+          <button class="btn btn-ghost" id="emailBtn" style="border-color:rgba(244,237,224,0.15);color:rgba(244,237,224,0.5)">✉ На почту</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="scores-panel">
+      <p class="scores-panel__title label-xs">Баллы по сферам</p>
+      ${scoresHtml}
+
+      <div class="verdict-panel">
+        <p class="verdict-panel__label label-xs">Картина жизни</p>
+        <p class="verdict-panel__main">${verdict.main}</p>
+        <ul class="verdict-panel__points">${pointsHtml}</ul>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:32px;flex-wrap:wrap">
+        <button class="btn btn-ghost" id="restartBtn" style="flex:1;justify-content:center">Пройти заново</button>
+        <button class="btn btn-ghost" id="backToHubBtn" style="flex:1;justify-content:center">Все сферы</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__logo" style="color:var(--gold)">${LOGO_SVG}</div>
+    <p class="site-footer__text">Клан БЧДТ — пространство для женщины, которая хочет вернуться к себе.</p>
+    <p class="site-footer__copy">© Клан БЧДТ</p>
+  </footer>
+</div>`;
+
+  document.getElementById('downloadBtn').onclick  = () => downloadWheel(scores, avg);
+  document.getElementById('emailBtn').onclick     = () => showEmailModal(scores, avg, verdict);
+  document.getElementById('restartBtn').onclick   = () => { clearState(); ST = freshState(); go(renderIntro); };
+  document.getElementById('backToHubBtn').onclick = () => go(renderHub);
+}
+
+/* =====================================================================
+   WHEEL SVG BUILDER
+   ===================================================================== */
+function buildWheelSvg(scores, forCanvas) {
+  const cx = 0, cy = 0, R = 130, RINGS = [33, 66, 99, 130];
+  const angles = scores.map((_, i) => (-90 + i * 45) * Math.PI / 180);
+  const pts = scores.map((s, i) => {
+    const r = (s.score / 10) * R;
+    return { x: Math.cos(angles[i]) * r, y: Math.sin(angles[i]) * r, score: s.score };
+  });
+  const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+  const ringsSvg = RINGS.map(r =>
+    `<circle cx="0" cy="0" r="${r}" class="${r === 130 ? 'w-ring-main' : 'w-ring'}"/>`
+  ).join('');
+
+  const axesSvg = angles.map((a, i) => {
+    const x = Math.cos(a) * R, y = Math.sin(a) * R;
+    return `<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="w-axis" style="animation-delay:${i*0.05}s"/>`;
+  }).join('');
+
+  const spokesSvg = pts.map((p, i) =>
+    `<line x1="0" y1="0" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" class="w-spoke" style="animation-delay:${0.2 + i*0.06}s"/>
+     <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" class="w-dot" style="animation-delay:${1 + i*0.05}s"/>`
+  ).join('');
+
+  const labelsSvg = scores.map((s, i) => {
+    const lr = R + 22;
+    const x = (Math.cos(angles[i]) * lr).toFixed(1);
+    const y = (Math.sin(angles[i]) * lr).toFixed(1);
+    const ang = angles[i];
+    const anchor = Math.cos(ang) < -0.1 ? 'end' : Math.cos(ang) > 0.1 ? 'start' : 'middle';
+    const scoreClass = s.score < 4 ? 'low' : s.score >= 7 ? 'high' : '';
+    const delay = (1.4 + i * 0.07).toFixed(2);
+    return `
+      <text class="w-label" x="${x}" y="${(+y - 6).toFixed(1)}" text-anchor="${anchor}" style="animation-delay:${delay}s">${s.name}</text>
+      <text class="w-score ${scoreClass}" x="${x}" y="${(+y + 10).toFixed(1)}" text-anchor="${anchor}" font-size="16" style="animation-delay:${delay}s">${s.score.toFixed(1)}</text>`;
+  }).join('');
+
+  const vb = '-180 -180 360 360';
+  return `<svg id="wheelSvg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+    ${ringsSvg}
+    ${axesSvg}
+    <polygon points="${poly}" class="w-poly"/>
+    ${spokesSvg}
+    ${labelsSvg}
+  </svg>`;
+}
+
+/* =====================================================================
+   VERDICT GENERATOR
+   ===================================================================== */
+function genVerdict(scores, avg) {
+  const byId = Object.fromEntries(scores.map(s => [s.id, s]));
+  const sorted = [...scores].sort((a, b) => a.score - b.score);
+  const lowest = sorted[0];
+  const secondLow = sorted[1];
+  const highest = sorted[sorted.length - 1];
+
+  let main;
+  if      (avg >= 8)   main = 'Твоя жизнь сейчас — устойчива. Ты слышишь себя и двигаешься в своём ритме.';
+  else if (avg >= 6.5) main = 'Ты держишься хорошо — но внутри уже давно нет настоящего выдоха.';
+  else if (avg >= 5)   main = 'Снаружи всё нормально. Внутри — усталость, которую ты научилась не замечать.';
+  else if (avg >= 3.5) main = 'Ты тащишь много — и делаешь это в одиночку, давно не останавливаясь.';
+  else                 main = 'Твоя жизнь сейчас требует внимания. Настоящего — не "потом".';
+
+  const points = [];
+
+  if (lowest.score < 4) {
+    points.push(`«${lowest.name}» — твоя самая уязвимая точка прямо сейчас.`);
+  }
+  if (secondLow.score < 4 && secondLow.id !== lowest.id) {
+    points.push(`«${secondLow.name}» тоже требует внимания.`);
+  }
+
+  // Specific contradictions
+  const h = byId.health, m = byId.money, c = byId.career;
+  const r = byId.rel, st = byId.state, s = byId.self;
+  const e = byId.env, rs = byId.rest;
+
+  if (h && c && h.score < 5 && c.score >= 7)
+    points.push('Реализация работает — но тело финансирует этот темп. Дальше так не получится.');
+  if (m && st && m.score >= 7 && st.score < 4)
+    points.push('Финансовая стабильность есть — а её носитель истощён. Капитал без ресурса.');
+  if (r && st && r.score >= 7 && st.score < 4)
+    points.push('Близкие рядом — а внутри пусто. Одиночество внутри хорошей жизни.');
+  if (s && rs && s.score >= 7 && rs.score < 4)
+    points.push('Дисциплина работает — но она обслуживает истощение, а не жизнь.');
+  if (e && e.score < 4)
+    points.push('Среда забирает больше, чем отдаёт. Это не нейтральный фон.');
+  if (rs && h && rs.score < 4 && h.score < 4)
+    points.push('Тело и отдых обнулены одновременно. Это не усталость — это предел.');
+  if (s && s.score < 3)
+    points.push('Тебя нет в твоём собственном списке. Это заметно по всему остальному.');
+  if (st && st.score < 3)
+    points.push('Внутреннее состояние — точка, откуда тянется всё остальное.');
+
+  const range = highest.score - lowest.score;
+  if (range >= 6)
+    points.push(`Разрыв в ${range.toFixed(0)} балла между «${highest.name}» и «${lowest.name}». Это не баланс — это перевес.`);
+
+  if (scores.every(s => s.score >= 5 && s.score <= 7))
+    points.push('Вся жизнь выровнена в середине. Это не гармония — это плато.');
+
+  if (points.length === 0)
+    points.push(`«${highest.name}» — твоя точка опоры прямо сейчас. Опирайся.`);
+
+  return { main, points };
+}
+
+/* =====================================================================
+   CANVAS DOWNLOAD
+   ===================================================================== */
+function downloadWheel(scores, avg) {
+  const W = 1080, H = 1540;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#1E1812';
+  ctx.fillRect(0, 0, W, H);
+
+  // Top ornamental line
+  ctx.strokeStyle = 'rgba(192,155,110,0.3)'; ctx.lineWidth = 0.8;
+  ctx.beginPath(); ctx.moveTo(60, 100); ctx.lineTo(W - 60, 100); ctx.stroke();
+
+  // Logo text at top
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#C09B6E';
+  ctx.font = '100 14px "Josefin Sans", sans-serif';
+  ctx.letterSpacing = '4px';
+  ctx.fillText('КЛАН', W / 2, 70);
+
+  ctx.font = 'italic 300 56px "Cormorant Garamond", Georgia, serif';
+  ctx.fillStyle = '#C09B6E';
+  ctx.fillText('БЧДТ', W / 2, 78);
+
+  // Ornamental circles
+  ctx.beginPath(); ctx.arc(W/2 - 70, 70, 2, 0, Math.PI * 2); ctx.fillStyle = '#C09B6E'; ctx.fill();
+  ctx.beginPath(); ctx.arc(W/2 + 70, 70, 2, 0, Math.PI * 2); ctx.fill();
+
+  // Title
+  ctx.fillStyle = 'rgba(244,237,224,0.9)';
+  ctx.font = '300 42px "Cormorant Garamond", Georgia, serif';
+  ctx.letterSpacing = '-1px';
+  ctx.fillText('Твоё колесо баланса', W / 2, 155);
+
+  // Date
+  const dateStr = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  ctx.fillStyle = 'rgba(192,155,110,0.6)';
+  ctx.font = '100 13px "Josefin Sans", sans-serif';
+  ctx.letterSpacing = '3px';
+  ctx.fillText(dateStr.toUpperCase(), W / 2, 188);
+
+  // Divider
+  ctx.strokeStyle = 'rgba(192,155,110,0.2)'; ctx.lineWidth = 0.6;
+  ctx.beginPath(); ctx.moveTo(100, 208); ctx.lineTo(W - 100, 208); ctx.stroke();
+
+  // Draw wheel
+  const CX = W / 2, CY = 580, R = 280;
+  const angles = scores.map((_, i) => (-90 + i * 45) * Math.PI / 180);
+  const pts = scores.map((s, i) => ({
+    x: CX + Math.cos(angles[i]) * (s.score / 10) * R,
+    y: CY + Math.sin(angles[i]) * (s.score / 10) * R,
+    score: s.score
+  }));
+
+  // Reference rings
+  [0.25, 0.5, 0.75, 1].forEach(frac => {
+    ctx.beginPath();
+    ctx.arc(CX, CY, R * frac, 0, Math.PI * 2);
+    ctx.strokeStyle = frac === 1 ? 'rgba(192,155,110,0.2)' : 'rgba(244,237,224,0.05)';
+    ctx.lineWidth = frac === 1 ? 0.8 : 0.5;
+    ctx.setLineDash(frac === 1 ? [3, 4] : []);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  // Axes
+  angles.forEach(a => {
+    ctx.beginPath();
+    ctx.moveTo(CX, CY);
+    ctx.lineTo(CX + Math.cos(a) * R, CY + Math.sin(a) * R);
+    ctx.strokeStyle = 'rgba(244,237,224,0.07)';
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+  });
+
+  // Polygon fill
+  ctx.beginPath();
+  pts.forEach((p, i) => { i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y); });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(176,136,120,0.22)';
+  ctx.fill();
+
+  // Polygon stroke
+  ctx.beginPath();
+  pts.forEach((p, i) => { i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y); });
+  ctx.closePath();
+  ctx.strokeStyle = '#C09B6E';
+  ctx.lineWidth = 1.5;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  // Spokes
+  pts.forEach((p, i) => {
+    ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = '#C09B6E'; ctx.lineWidth = 1.2;
+    ctx.lineCap = 'round'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#C09B6E'; ctx.fill();
+  });
+
+  // Labels
+  scores.forEach((s, i) => {
+    const lr = R + 44;
+    const x = CX + Math.cos(angles[i]) * lr;
+    const y = CY + Math.sin(angles[i]) * lr;
+    const anchor = Math.cos(angles[i]) < -0.15 ? 'right' : Math.cos(angles[i]) > 0.15 ? 'left' : 'center';
+    ctx.textAlign = anchor;
+    ctx.fillStyle = 'rgba(244,237,224,0.4)';
+    ctx.font = '100 11px "Josefin Sans", sans-serif';
+    ctx.letterSpacing = '2px';
+    ctx.fillText(s.name.toUpperCase(), x, y - 8);
+    ctx.fillStyle = s.score < 4 ? '#B08878' : s.score >= 7 ? '#C09B6E' : 'rgba(244,237,224,0.7)';
+    ctx.font = 'italic 300 26px "Cormorant Garamond", Georgia, serif';
+    ctx.letterSpacing = '0px';
+    ctx.fillText(s.score.toFixed(1), x, y + 16);
+  });
+
+  // Average
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#C09B6E';
+  ctx.font = '300 72px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(avg.toFixed(1), W / 2, CY);
+  ctx.fillStyle = 'rgba(192,155,110,0.35)';
+  ctx.font = '100 11px "Josefin Sans", sans-serif';
+  ctx.letterSpacing = '3px';
+  ctx.fillText('СРЕДНИЙ БАЛЛ', W / 2, CY + 22);
+
+  // Score list below wheel
+  const listY = CY + R + 80;
+  const colW = (W - 120) / 2;
+  ctx.textAlign = 'left';
+  scores.forEach((s, i) => {
+    const col = i % 2, row = Math.floor(i / 2);
+    const x = 60 + col * (colW + 40);
+    const y = listY + row * 60;
+    ctx.strokeStyle = 'rgba(244,237,224,0.06)'; ctx.lineWidth = 0.5;
+    ctx.beginPath(); ctx.moveTo(x, y + 28); ctx.lineTo(x + colW, y + 28); ctx.stroke();
+    ctx.fillStyle = 'rgba(192,155,110,0.5)';
+    ctx.font = 'italic 300 16px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText(s.roman, x, y + 20);
+    ctx.fillStyle = 'rgba(244,237,224,0.7)';
+    ctx.font = '300 16px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText(s.name, x + 22, y + 20);
+    ctx.fillStyle = s.score < 4 ? '#B08878' : s.score >= 7 ? '#C09B6E' : 'rgba(244,237,224,0.5)';
+    ctx.font = 'italic 300 22px "Cormorant Garamond", Georgia, serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(s.score.toFixed(1), x + colW, y + 20);
+    ctx.textAlign = 'left';
+  });
+
+  // Bottom branding
+  ctx.strokeStyle = 'rgba(192,155,110,0.2)'; ctx.lineWidth = 0.6;
+  ctx.beginPath(); ctx.moveTo(60, H - 80); ctx.lineTo(W - 60, H - 80); ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(192,155,110,0.4)';
+  ctx.font = '100 11px "Josefin Sans", sans-serif';
+  ctx.letterSpacing = '4px';
+  ctx.fillText('КЛАН БЧДТ', W / 2, H - 50);
+  ctx.fillStyle = 'rgba(192,155,110,0.2)';
+  ctx.font = '100 10px "Josefin Sans", sans-serif';
+  ctx.letterSpacing = '2px';
+  ctx.fillText('ЖУРНАЛ', W / 2, H - 30);
+
+  // Download
+  const link = document.createElement('a');
+  link.download = 'моё-колесо-баланса-бчдт.jpg';
+  link.href = canvas.toDataURL('image/jpeg', 0.93);
+  link.click();
+}
+
+/* =====================================================================
+   EMAIL MODAL
+   ===================================================================== */
+function showEmailModal(scores, avg, verdict) {
+  const isConfigured = CFG.emailjs_key && CFG.emailjs_service && CFG.emailjs_tpl;
+
+  const noteHtml = !isConfigured ? `
+    <div class="modal__config-note">
+      Для автоматической отправки настрой EmailJS в файле index.html (переменная CFG).<br>
+      Пока — скопируй результат ниже и отправь вручную.
+    </div>` : '';
+
+  const resultText = scores.map(s => `${s.roman}. ${s.name}: ${s.score.toFixed(1)}/10`).join('\n')
+    + `\n\nСредний балл: ${avg.toFixed(1)}/10\n\n${verdict.main}`;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'emailOverlay';
+  overlay.innerHTML = `
+    <div class="modal">
+      <button class="modal__close" id="modalClose">✕</button>
+      <h2 class="display modal__title">Получить на <em>почту</em></h2>
+      <p class="modal__sub">Результат придёт тебе — и мы в Клане БЧДТ увидим твоё колесо.</p>
+      ${noteHtml}
+      <div class="modal__form" id="emailForm">
+        <input class="modal__input" type="email" id="userEmailInput" placeholder="твой email" required>
+        <input class="modal__input" type="text" id="userNameInput" placeholder="твоё имя (необязательно)">
+        <button class="btn btn-primary" id="sendEmailBtn" style="width:100%;justify-content:center">
+          ${isConfigured ? 'Отправить' : 'Скопировать результат'}
+        </button>
+      </div>
+    </div>`;
+
+  document.body.appendChild(overlay);
+
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+  document.getElementById('modalClose').onclick = closeModal;
+
+  document.getElementById('sendEmailBtn').onclick = async () => {
+    const email = document.getElementById('userEmailInput').value.trim();
+    const name  = document.getElementById('userNameInput').value.trim() || 'участница';
+
+    if (!isConfigured) {
+      try { await navigator.clipboard.writeText(resultText); }
+      catch { /* silently fail */ }
+      showModalSuccess('Результат скопирован в буфер обмена.');
+      return;
+    }
+
+    if (!email || !email.includes('@')) {
+      document.getElementById('userEmailInput').style.borderColor = 'var(--rose)';
+      return;
+    }
+
+    const btn = document.getElementById('sendEmailBtn');
+    btn.textContent = 'Отправляем...';
+    btn.disabled = true;
+
+    try {
+      emailjs.init(CFG.emailjs_key);
+      await emailjs.send(CFG.emailjs_service, CFG.emailjs_tpl, {
+        to_email:    email,
+        owner_email: CFG.owner_email,
+        user_name:   name,
+        avg_score:   avg.toFixed(1),
+        date:        new Date().toLocaleDateString('ru-RU'),
+        results:     resultText,
+        verdict:     verdict.main
+      });
+      showModalSuccess(`Отправлено на ${email}. Мы тоже получили.`);
+    } catch (err) {
+      btn.textContent = 'Ошибка — попробуй снова';
+      btn.disabled = false;
+      console.error('EmailJS error:', err);
+    }
+  };
+
+  function closeModal() {
+    const el = document.getElementById('emailOverlay');
+    if (el) el.remove();
+  }
+
+  function showModalSuccess(msg) {
+    const form = document.getElementById('emailForm');
+    if (form) form.innerHTML = `
+      <div class="modal__success">
+        <span class="modal__success-icon">✦</span>
+        <p class="modal__success-text">${msg}</p>
+      </div>
+      <button class="btn btn-ghost" onclick="document.getElementById('emailOverlay').remove()" style="width:100%;justify-content:center;margin-top:16px">Закрыть</button>`;
+  }
+}
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+document.getElementById('logoBtn').onclick = () => {
+  if (!document.querySelector('.intro-screen')) go(renderHub);
+};
+
+// Route: if all done → hub, else → intro
+resetDailyIfNeeded();
+if (ST.completed.length > 0) {
+  renderHub();
+  document.getElementById('siteHeader').style.display = 'flex';
+} else {
+  renderIntro();
+}
+</script>
+</body>
+</html>
